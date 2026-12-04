@@ -4,8 +4,9 @@ import { get, RendererWorker } from '@lvce-editor/rpc-registry'
 import { initializeFilePermissionProcess } from '../src/parts/InitializeFilePermissionProcess/InitializeFilePermissionProcess.ts'
 
 test('initializes a lazy connection to the file permission process', async () => {
+  const connected = Promise.withResolvers<void>()
   using mockRendererWorkerRpc = RendererWorker.registerMockRpc({
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToSharedProcess'() {},
+    'SendMessagePortToExtensionHostWorker.sendMessagePortToSharedProcess': connected.resolve,
   })
 
   await initializeFilePermissionProcess()
@@ -13,7 +14,7 @@ test('initializes a lazy connection to the file permission process', async () =>
 
   const rpc = get(RpcId.FilePermissionProcess)
   rpc.send('test')
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  await connected.promise
   expect(mockRendererWorkerRpc.invocations).toEqual([
     [
       'SendMessagePortToExtensionHostWorker.sendMessagePortToSharedProcess',
