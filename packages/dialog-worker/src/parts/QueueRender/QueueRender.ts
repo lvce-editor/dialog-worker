@@ -1,7 +1,7 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { DialogState } from '../DialogState/DialogState.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as States from '../DialogStates/DialogStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const queueRender = (
   uid: number,
