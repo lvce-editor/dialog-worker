@@ -1,5 +1,6 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { DialogState } from '../src/parts/DialogState/DialogState.ts'
 import * as ApplyRender from '../src/parts/ApplyRender/ApplyRender.ts'
 import * as Create from '../src/parts/Create/Create.ts'
@@ -11,7 +12,6 @@ import * as GetDialogVirtualDom from '../src/parts/GetDialogVirtualDom/GetDialog
 import * as GetFocusSelector from '../src/parts/GetFocusSelector/GetFocusSelector.ts'
 import * as LoadContent2 from '../src/parts/LoadContent2/LoadContent2.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 
 beforeEach(() => {
   DialogStates.clear()
