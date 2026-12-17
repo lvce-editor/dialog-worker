@@ -12,7 +12,6 @@ interface GlobalWithProcess {
 }
 
 export const getPlatform = (): number => {
-  // eslint-disable-next-line unicorn/no-typeof-undefined
   if (typeof PLATFORM !== 'undefined') {
     return PLATFORM
   }
