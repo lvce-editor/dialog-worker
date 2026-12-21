@@ -23,7 +23,7 @@ test('showMessageBox', async () => {
     type: 'question',
   })
   expect(result).toBe(1)
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       method: 'ElectronDialog.showMessageBox',
       options: {

@@ -12,5 +12,5 @@ test('prompt', async () => {
     },
   })
   await expect(ConfirmPromptWeb.prompt('Continue?')).resolves.toBe(true)
-  expect(calls).toEqual([['Continue?']])
+  expect(calls).toStrictEqual([['Continue?']])
 })

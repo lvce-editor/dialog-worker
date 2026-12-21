@@ -10,12 +10,12 @@ test('initializes a lazy connection to the file permission process', async () =>
   })
 
   await initializeFilePermissionProcess()
-  expect(mockRendererWorkerRpc.invocations).toEqual([])
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([])
 
   const rpc = get(RpcId.FilePermissionProcess)
   rpc.send('test')
   await connected.promise
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     [
       'SendMessagePortToExtensionHostWorker.sendMessagePortToSharedProcess',
       expect.anything(),

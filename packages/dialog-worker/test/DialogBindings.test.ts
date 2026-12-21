@@ -6,7 +6,7 @@ import * as RegisterDialogViewCommands from '../src/parts/RegisterDialogViewComm
 import * as RenderEventListeners from '../src/parts/RenderEventListeners/RenderEventListeners.ts'
 
 test('exposes dialog commands', () => {
-  expect(Object.keys(CommandMap.commandMap).filter((key) => key.startsWith('Dialog.'))).toEqual([
+  expect(Object.keys(CommandMap.commandMap).filter((key) => key.startsWith('Dialog.'))).toStrictEqual([
     'Dialog.create',
     'Dialog.diff2',
     'Dialog.dispose',
@@ -39,7 +39,7 @@ test('exposes the basic auth prompt command', async () => {
     scheme: 'basic',
     url: 'https://proxy.example.com:8080/private',
   })
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'Dialog',
@@ -57,7 +57,7 @@ test('exposes the basic auth prompt command', async () => {
 
 test('registers dialog view commands', () => {
   RegisterDialogViewCommands.registerDialogViewCommands()
-  expect(CommandMap.commandMap['Dialog.getCommandIds']()).toEqual([
+  expect(CommandMap.commandMap['Dialog.getCommandIds']()).toStrictEqual([
     'handleClickButton',
     'handleClickClose',
     'handleFocusIn',
@@ -67,7 +67,7 @@ test('registers dialog view commands', () => {
 })
 
 test('provides escape key binding', () => {
-  expect(GetKeyBindings.getKeyBindings()).toEqual([
+  expect(GetKeyBindings.getKeyBindings()).toStrictEqual([
     {
       command: 'Dialog.handleClickClose',
       key: 8,
@@ -77,7 +77,7 @@ test('provides escape key binding', () => {
 })
 
 test('provides dialog event listeners', () => {
-  expect(RenderEventListeners.renderEventListeners()).toEqual([
+  expect(RenderEventListeners.renderEventListeners()).toStrictEqual([
     {
       name: 2,
       params: ['handleClickButton', 'event.target.name'],

@@ -14,7 +14,7 @@ test('showDialog opens the dialog widget', async () => {
     type: 'info' as const,
   }
   await ShowDialog.showDialog(options)
-  expect(mockRendererWorkerRpc.invocations).toEqual([['Viewlet.openWidget', 'Dialog', options]])
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([['Viewlet.openWidget', 'Dialog', options]])
 })
 
 test('showWarning opens a warning dialog', async () => {
@@ -25,7 +25,7 @@ test('showWarning opens a warning dialog', async () => {
     message: "Your browser doesn't support opening local folders.",
     title: 'Opening Local Folders is Unsupported',
   })
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'Dialog',
@@ -51,7 +51,7 @@ test('show basic auth opens a dedicated credentials dialog', async () => {
     scheme: 'basic',
     url: 'https://example.com/private',
   })
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'Dialog',
@@ -80,7 +80,7 @@ test('show basic auth omits the default HTTP port', async () => {
     scheme: 'basic',
     url: ['http:', '//example.com/private'].join(''),
   })
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'Dialog',

@@ -12,8 +12,8 @@ test('prompt - saves when the first prompt is confirmed', async () => {
     },
   })
   await expect(ConfirmPromptWeb3.prompt('Save?', { discardPrompt: 'Discard?' })).resolves.toBe('save')
-  expect(calls).toEqual(['Save?'])
-  expect(mockRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Save?']])
+  expect(calls).toStrictEqual(['Save?'])
+  expect(mockRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Save?']])
 })
 
 test('prompt - discards when the second prompt is confirmed', async () => {
@@ -27,8 +27,8 @@ test('prompt - discards when the second prompt is confirmed', async () => {
     },
   })
   await expect(ConfirmPromptWeb3.prompt('Save?', { discardPrompt: 'Discard?' })).resolves.toBe('discard')
-  expect(calls).toEqual(['Save?', 'Discard?'])
-  expect(mockRpc.invocations).toEqual([
+  expect(calls).toStrictEqual(['Save?', 'Discard?'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['ConfirmPrompt.prompt', 'Save?'],
     ['ConfirmPrompt.prompt', 'Discard?'],
   ])
@@ -43,8 +43,8 @@ test('prompt - cancels when the second prompt is dismissed', async () => {
     },
   })
   await expect(ConfirmPromptWeb3.prompt('Save?', { discardPrompt: 'Discard?' })).resolves.toBe('cancel')
-  expect(calls).toEqual(['Save?', 'Discard?'])
-  expect(mockRpc.invocations).toEqual([
+  expect(calls).toStrictEqual(['Save?', 'Discard?'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['ConfirmPrompt.prompt', 'Save?'],
     ['ConfirmPrompt.prompt', 'Discard?'],
   ])
@@ -59,8 +59,8 @@ test('prompt - uses the default discard prompt', async () => {
     },
   })
   await expect(ConfirmPromptWeb3.prompt('Save?')).resolves.toBe('cancel')
-  expect(calls).toEqual(['Save?', 'Discard changes?'])
-  expect(mockRpc.invocations).toEqual([
+  expect(calls).toStrictEqual(['Save?', 'Discard changes?'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['ConfirmPrompt.prompt', 'Save?'],
     ['ConfirmPrompt.prompt', 'Discard changes?'],
   ])
