@@ -31,14 +31,14 @@ test('prompt - defaults to web behavior', async () => {
   const calls: string[] = []
   registerWebPrompt(true, calls)
   await expect(ConfirmPrompt.prompt('Continue?')).resolves.toBe(true)
-  expect(calls).toEqual(['Continue?'])
+  expect(calls).toStrictEqual(['Continue?'])
 })
 
 test('prompt - web', async () => {
   const calls: string[] = []
   registerWebPrompt(false, calls)
   await expect(ConfirmPrompt.prompt('Continue?', { platform: PlatformType.Web })).resolves.toBe(false)
-  expect(calls).toEqual(['Continue?'])
+  expect(calls).toStrictEqual(['Continue?'])
 })
 
 test('prompt - electron', async () => {
@@ -52,7 +52,7 @@ test('prompt - electron', async () => {
       title: 'Question',
     }),
   ).resolves.toBe(true)
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       buttons: ['No', 'Yes'],
       defaultId: 1,
@@ -75,7 +75,7 @@ test('prompt2 - defaults to web behavior', async () => {
       title: 'Question',
     }),
   ).resolves.toBe(false)
-  expect(calls).toEqual(['Continue?'])
+  expect(calls).toStrictEqual(['Continue?'])
 })
 
 test('prompt2 - electron', async () => {
@@ -90,7 +90,7 @@ test('prompt2 - electron', async () => {
       title: 'Question',
     }),
   ).resolves.toBe(true)
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       buttons: ['No', 'Yes'],
       defaultId: 1,
@@ -116,7 +116,7 @@ test('prompt3 - electron', async () => {
       title: 'Question',
     }),
   ).resolves.toBe('discard')
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       buttons: ['Save', 'Cancel', "Don't Save"],
       defaultId: 0,
@@ -138,28 +138,28 @@ test('prompt3 - web', async () => {
       platform: PlatformType.Web,
     }),
   ).resolves.toBe('cancel')
-  expect(calls).toEqual(['Save?', 'Discard?'])
+  expect(calls).toStrictEqual(['Save?', 'Discard?'])
 })
 
 test('prompt3 - web defaults', async () => {
   const calls: string[] = []
   registerWebPrompt(true, calls)
   await expect(ConfirmPrompt.prompt3('Save?')).resolves.toBe('save')
-  expect(calls).toEqual(['Save?'])
+  expect(calls).toStrictEqual(['Save?'])
 })
 
 test('showErrorMessage - defaults to web behavior', async () => {
   const calls: string[] = []
   registerWebPrompt(true, calls)
   await expect(ConfirmPrompt.showErrorMessage({ message: 'Oops' })).resolves.toBe(true)
-  expect(calls).toEqual(['Oops'])
+  expect(calls).toStrictEqual(['Oops'])
 })
 
 test('showErrorMessage - web', async () => {
   const calls: string[] = []
   registerWebPrompt(false, calls)
   await expect(ConfirmPrompt.showErrorMessage({ message: 'Oops', platform: PlatformType.Web })).resolves.toBe(false)
-  expect(calls).toEqual(['Oops'])
+  expect(calls).toStrictEqual(['Oops'])
 })
 
 test('showErrorMessage - electron', async () => {
@@ -173,7 +173,7 @@ test('showErrorMessage - electron', async () => {
       title: 'Error',
     }),
   ).resolves.toBe(true)
-  expect(calls).toEqual([
+  expect(calls).toStrictEqual([
     {
       buttons: ['Close'],
       defaultId: 0,

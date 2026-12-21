@@ -27,9 +27,12 @@ test('creates, loads, diffs, and renders a warning dialog', async () => {
     type: 'warning',
   })
 
-  expect(DialogStates.get(uid).newState).toEqual({
+  expect(DialogStates.get(uid).newState).toStrictEqual({
+    actionCommand: undefined,
+    actionLabel: undefined,
     closeMessage: 'Cancel',
     confirmMessage: 'Ok',
+    errorCode: undefined,
     focusId: 1,
     kind: 'message',
     message: "Your browser doesn't support opening local folders.",
@@ -42,10 +45,10 @@ test('creates, loads, diffs, and renders a warning dialog', async () => {
   })
 
   const diffResult = Diff2.diff2(uid)
-  expect(diffResult).toEqual([3, 2, 4])
+  expect(diffResult).toStrictEqual([3, 2, 4])
 
   const commands = Render2.render2(uid, diffResult)
-  expect(commands).toEqual([
+  expect(commands).toStrictEqual([
     [
       'Viewlet.setDom2',
       [
@@ -142,7 +145,7 @@ test('creates, loads, diffs, and renders a warning dialog', async () => {
     ['Viewlet.focusSelector', '[name="Confirm"]'],
     ['Viewlet.setFocusContext', 7],
   ])
-  expect(Diff2.diff2(uid)).toEqual([])
+  expect(Diff2.diff2(uid)).toStrictEqual([])
 })
 
 test('supports custom labels and defaults to an info dialog', async () => {
@@ -227,7 +230,7 @@ test('queues renderer commands directly and retains focus context commands', asy
     ['Viewlet.focusSelector', uid, '[name="Confirm"]'],
     ['Viewlet.setUid', uid, uid],
   ])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', 7],
     ['Viewlet.commitPending', uid, 17],
   ])

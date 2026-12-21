@@ -27,7 +27,7 @@ test('confirm button closes the dialog', async () => {
     'Viewlet.closeWidget'(): void {},
   })
   await expect(HandleClickButton.handleClickButton(state)).resolves.toBe(state)
-  expect(mockRendererWorkerRpc.invocations).toEqual([['Viewlet.closeWidget', 'Dialog']])
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 'Dialog']])
 })
 
 test('close button closes the dialog', async () => {
@@ -35,7 +35,7 @@ test('close button closes the dialog', async () => {
     'Viewlet.closeWidget'(): void {},
   })
   await expect(HandleClickClose.handleClickClose(state)).resolves.toBe(state)
-  expect(mockRendererWorkerRpc.invocations).toEqual([['Viewlet.closeWidget', 'Dialog']])
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 'Dialog']])
 })
 
 test('focus in sets the dialog focus context', async () => {
@@ -45,7 +45,7 @@ test('focus in sets the dialog focus context', async () => {
   })
   const command = DialogStates.wrapAsyncCommand(HandleFocusIn.handleFocusIn)
   await command(state.uid)
-  expect(mockRendererWorkerRpc.invocations).toEqual([['Focus.setFocus', 7]])
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([['Focus.setFocus', 7]])
   expect(DialogStates.get(state.uid).newState).toBe(state)
 })
 
@@ -81,7 +81,7 @@ test('submits basic auth credentials after closing the dialog', async () => {
 
   await HandleSubmit.handleSubmit(authState)
 
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     ['Viewlet.closeWidget', 'Dialog'],
     ['ElectronBrowserView.acceptLogin', '12:1', 'admin', 'secret'],
   ])
@@ -100,7 +100,7 @@ test('close button cancels basic auth after closing the dialog', async () => {
 
   await HandleClickClose.handleClickClose(authState)
 
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     ['Viewlet.closeWidget', 'Dialog'],
     ['ElectronBrowserView.cancelLogin', '12:1'],
   ])
@@ -113,7 +113,7 @@ test('closes the dialog before invoking the explicit secondary action', async ()
   })
   const actionState = { ...state, actionCommand: 'devcontainer.installDocker', actionLabel: 'Install Docker' }
   await HandleClickButton.handleClickButton(actionState, 'Action')
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Viewlet.closeWidget', 'Dialog'],
     ['ExtensionHost.executeCommand', 'devcontainer.installDocker'],
   ])
@@ -124,7 +124,7 @@ test.each([{}, { actionLabel: 'Install Docker' }, { actionCommand: 'devcontainer
   async (options) => {
     using rpc = RendererWorker.registerMockRpc({ 'Viewlet.closeWidget'(): void {} })
     await HandleClickButton.handleClickButton({ ...state, ...options }, 'Action')
-    expect(rpc.invocations).toEqual([['Viewlet.closeWidget', 'Dialog']])
+    expect(rpc.invocations).toStrictEqual([['Viewlet.closeWidget', 'Dialog']])
   },
 )
 
@@ -133,7 +133,7 @@ test('confirm and close never run the installation action', async () => {
   const actionState = { ...state, actionCommand: 'devcontainer.installDocker', actionLabel: 'Install Docker' }
   await HandleClickButton.handleClickButton(actionState, 'Confirm')
   await HandleClickClose.handleClickClose(actionState)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Viewlet.closeWidget', 'Dialog'],
     ['Viewlet.closeWidget', 'Dialog'],
   ])
